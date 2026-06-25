@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Deezer | Listen to music online | Music streaming app</title>
+    <link rel="icon" type="image/png" href="images/deezer_logo.png"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Racing+Sans+One&family=Bowlby+One&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: white;
+            color:#111111;
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+        }
+
+        /* navbar */
+        .navbar-deezer {
+            background:rEd;
+            padding: 0 20px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .navbar-deezer .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .navbar-deezer .logo-icon {
+            height: 30px;
+        }
+        .navbar-deezer .logo-text {
+            font-family: 'Racing Sans One', sans-serif;
+            font-size: 1.2rem;
+            color:white;
+            letter-spacing: 2px;
+            font-style: normal;
+        }
+        .navbar-deezer .nav-links {
+            margin: 0 56px 0 auto;
+            display: none;
+        }
+        .navbar-deezer .nav-links a {
+            font-family: 'inter', 'arial', sans-serif;
+            color:white;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 21px;
+            font-size: 1rem;
+        }
+        .navbar-deezer .nav-links a:hover {
+            color:#a238ff;
+        }
+        .btn-login {
+            background: black;
+            border: 2px solid white;
+            color:white;
+            border-radius: 8px;
+            padding: 7px 18px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .btn-login:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        .btn-signup {
+            background:black;
+            border: none;
+            color:white;
+            border-radius: 8px;
+            padding: 9px 18px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 8px;
+        }
+        .btn-signup:hover {
+            background: black;
+            color: white;
+        }
+
+        /* first highlight */
+        .first-highlight .container {
+            background:white;
+            text-align: center;
+            padding: 60px 20px 60px;
+        }
+        .first-highlight-main {
+            font-family: 'Bowlby One', sans-serif;
+            font-size: clamp(3rem, 18vw, 140px);
+            line-height: 0.9;
+            color:#111111;
+            letter-spacing: -2px;
+        }
+        .first-highlight-sub {
+            font-family: 'Bowlby One', sans-serif;
+            font-weight: 100;
+            font-size: 2rem;
+            color:#111111;
+            padding: 0 0 14px;
+            margin: 0;
+        }
+        .btn-purple {
+            background:#a238ff;
+            font-family: 'inter', 'arial', sans-serif;
+            color: #fff;
+            border: solid #a238ff 2px;
+            border-radius: 10px;
+            padding: 8px 32px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            
+        }
+        .btn-purple:hover {
+            background: #8e22e8;
+            color: #fff;
+        }
+        .fa-star {
+            content: "\f005";
+            padding: 57px 0 7px;
+            font-size: 1.7rem;
+            color:#111111;
+        }
+        .stars-caption {
+            font-family: 'inter', 'arial', sans-serif;
+            font-size: 1rem;
+            color:#0f0d13;
+        }
+
+        /* curve transitions */
+        .first-highlight::after {
+            content: '';
+            background-color: black;
+            display: block;
+            height: 70px;
+            border-radius: 60% 60% 0 0/ 50px 50px 0 0;
+            margin-bottom: -1px;
+        }
+        .curve-dark {
+            background:black;
+            position: relative;
+        }
+        .curve-dark::after {
+            content: '';
+            display: block;
+            height: 60px;
+            background:white;
+            border-radius: 60% 60% 0 0/ 50px 50px 0 0;
+            margin-bottom: -2px;;
+        }
+
+        /* pricing */;
+        .pricing-section {
+            padding: 56px 0 0;
+            text-align: center;
+        }
+        .pricing-headline {
+            margin-top: 28px;
+            font-family: 'Bowlby One', sans-serif;
+            text-align: center;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            color:white;
+            line-height: 1;
+            padding: 0 28px 28px;
+        }
+        .pricing-card {
+            background:white;
+            border-radius: 16px;
+            padding: 36px 28px;
+            max-width: 360px;
+            margin: 40px auto 20px;
+            text-align: center;
+        }
+        .badge-premium {
+            font-family: 'Bowlby One', sans-serif;
+            background:#a238ff;
+            color:white;
+            font-weight: 100;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            border-radius: 5px;
+            padding: 4px 15px;
+            display: inline-block;
+            margin-bottom: 32px;
+        }
+        .pricing-big {
+            font-family: 'Bowlby One', sans-serif;
+            font-size: 2.5rem;
+            line-height: 1;
+            color:#111111;
+        }
+        .pricing-price {
+            color:#888888;
+            font-size: 0.95rem;
+            margin: 8px 0 32px;
+        }
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+            margin: 32px 0 0;
+            text-align: left;
+        }
+        .pricing-features li {
+            padding: 6px 0;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color:#111111;
+        }
+        .pricing-features li::before {
+            content: "✓  ";
+            color:black;
+            font-weight: 900;
+        }
+        .btn-outline-dark-deezer {
+            background: white;
+            border: 2px white;
+            color:black;
+            border-radius: 10px;
+            padding: 8px 32px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 32px;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn-outline-dark-deezer:hover {
+            background: rgba(255,255,255,0.8);
+        }
+
+        /* sound */
+        .sound-section {
+            text-align: center;
+            padding: 60px 0px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .sound-headline {
+            font-family: 'Bowlby One', sans-serif;
+            font-size: 2rem;
+            color:white;
+            line-height: 1.05;
+            position: relative;
+        }
+        .btn-outline-white {
+            background: white;
+            border: 2px white;
+            color:black;
+            border-radius: 10px;
+            padding: 8px 32px;
+            font-weight: 700;
+            font-size: 1rem;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn-outline-white:hover {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        /* features */
+        .features-section {
+            padding: 60px 20px;
+            text-align: center;
+            margin-bottom: 60px;
+            font-family: 'Bowlby One', sans-serif;
+        }
+        .slogan {
+            width: fit-content;
+            color: white;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            margin: 0 auto 28px;
+            padding: 0 28px 28px;
+            line-height: 1;
+        }
+        .features-list {
+            padding: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            justify-content: center;
+            align-items: center;
+        }
+        .feature-card {
+            width: 100%;
+            max-width: 360px;
+            height: 450px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            margin: 0 auto 20px;
+        }
+        .feature-card p {
+            color: black;
+            padding: 14px 14px 0;
+            font-size: 1rem;
+            text-align: center;
+        }
+        .feature-1 {
+            background-image: url("images/shazam.png");
+        }
+        .feature-2 {
+            background-image: url("images/quizzes.png");
+        }
+        .feature-3 {
+            background-image: url("images/lyrics.png");
+        }
+        .features-list:hover .feature-card {
+            opacity: 0.5;
+        }
+        .features-list .feature-card:hover {
+            opacity: 1;
+        }
+       
+
+        /* last highlight */
+        .last-highlight {
+            background:white;
+            position: relative;
+        }
+
+        /* emoji */
+        .emoji-section {
+            background:white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .emoji-headline {
+            font-family: 'Bowlby One', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color:#111111;
+            line-height: 1;
+        }
+        .emoji-sub {
+            font-family: 'inter', 'arial', sans-serif;
+            font-size: 1rem;
+            color:#0f0d13;
+            margin: 12px 0 36px;
+        }
+        .avatar-row {
+            margin-bottom: 40px;
+        }
+        .wrapping-text {
+            font-family: 'Bowlby One', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: lighter;
+        }
+
+        /* transfer */
+        .transfer-section {
+            background:white;
+            text-align: center;
+            padding: 40px 20px 80px;
+        }
+        .music-covers img {
+            padding: 0 24px;
+            max-width: 100%;
+            margin-bottom: 48px;
+        }
+        .transfer-headline {
+            font-family: 'Bowlby One', sans-serif;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            color:#111111;
+            line-height: 1;
+        }
+        .transfer-sub {
+            font-family: 'inter', 'arial', sans-serif;
+            font-size: 1rem;
+            color:#0f0d13;
+            margin: 12px 0 36px;
+        }
+        .transfer-btn {
+            margin-top: 20px;
+        }
+        .btn-dark-deezer {
+            color: white;
+            background:#111111;
+            border: 2px black;
+            border-radius: 10px;
+            padding: 12px 32px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+        .btn-dark-deezer:hover {
+            background: #333;
+            color: #fff;
+        }
+
+        /* FAQ */
+        .faq-section {
+            background:red;
+            padding: 40px 20px 80px;
+        }
+        .faq-headline {
+            font-family: 'Bowlby One', sans-serif;
+            font-size: 3rem;
+            color:white;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        details.faq-item {
+            border-bottom: 1px solid #333;
+            padding: 6px 0;
+        }
+        details.faq-item summary {
+            font-weight: 700;
+            font-size: 1rem;
+            color:white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+        }
+        details.faq-item summary::after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border: 2px solidwhite;
+            border-radius: 50%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-size: 14px 14px;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        details.faq-item .faq-answer {
+            color:#888888;
+            font-size: 0.9rem;
+            padding-bottom: 16px;
+            line-height: 1.7;
+        }
+
+        /* footer */
+        .footer-section {
+            background:red;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid #222;
+        }
+        .footer-logo {
+            font-family: sans-serif;
+            font-size: 2rem;
+            color:white;
+            letter-spacing: 3px;
+        }
+        .footer-links a {
+            color:#888888;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 0.85rem;
+        }
+        .footer-links a:hover {
+            color:white;
+        }
+        .footer-copy {
+            color: #555;
+            font-size: 0.8rem;
+            margin-top: 16px;
+        }
+        
+        @media (min-width: 1160px) {
+            .navbar-deezer {
+                padding: 0 112px;
+            }
+            .navbar-deezer .nav-links {
+                display: flex;
+            }
+            .features-list {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .feature-card {
+                width: 300px;
+                max-width: none;
+                margin: 0;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+
+<nav class="navbar-deezer">
+   
+    <div class="nav-links">
+        <a href="#">Plans</a>
+        <a href="#">Features</a>
+        <a href="#">Music</a>
+    </div>
+    <div>
+        <button class="btn-login">Log in</button>
+        <button class="btn-signup">Sign up</button>
+    </div>
+</nav>
+
+
+
+<div class="curve-dark">
+
+    <section class="pricing-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <h2 class="pricing-headline">Choose the offer<br>that works for you</h2>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="pricing-card">
+                        <span class="badge-premium">PREMIUM</span>
+                        <div class="pricing-big">1MONTH<br>FREE</div>
+                        <p class="pricing-price">then $11.99/month</p>
+                        <a href="#" class="btn-purple d-block text-center w-100">Try for free</a>
+                        <ul class="pricing-features">
+                            <li>Over 120 million songs</li>
+                            <li>Mixes and playlists just for you</li>
+                            <li>Lyrics with translation</li>
+                            <li>Ad-free music</li>
+                            <li>Offline listening</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-12 text-center">
+                    <a href="#" class="btn-outline-dark-deezer">Discover all our plans</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sound-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-8">
+                    <p class="sound-headline">Looking for a song?<br>You'll find it on Deezer with high-quality sound!</p>
+                    <br>
+                    <a href="#" class="btn-outline-white">Explore our catalogue</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- features -->
+    <section class="features-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <div class="slogan">
+                        Much more than a music <br> streaming service
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <div class="features-list">
+                        <a href="#">
+                            <div class="feature-card feature-1">
+                                <p>Identify songs <br> playing around you</p>
+                            </div>
+                        </a>
+                        <a href="#">
+                            <div class="feature-card feature-2">
+                                <p>Have fun with our <br> music quizzes</p>
+                            </div>
+                        </a>
+                        <a href="#">
+                            <div class="feature-card feature-3">
+                                <p>Sing your heart <br> out with the lyrics</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+
+<div class="last-highlight">
+
+    <!-- emoji -->
+    <section class="emoji-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-7">
+                    <h2 class="emoji-headline">The heart of music that<br>beats all over the world</h2>
+                    <p class="emoji-sub">Our app is available in 180+ countries and is translated into 26 languages</p>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-12 avatar-row">
+                    <img src="images/emojis.svg" alt="emojis">
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-12 wrapping-text">
+                    <marquee> by 10 million music lovers</marquee>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- transfer -->
+    <section class="transfer-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 music-covers">
+                    <img src="images/musics.png" alt="music covers">
+                </div>
+                <div class="col-12 col-lg-8 transfer-headline">
+                    Transfer your entire music library <br> to Deezer in just a few clicks
+                </div>
+                <div class="col-12 col-lg-6 transfer-sub">
+                    When switching to Deezer, you won't lose any of your playlists and favorites, we promise!
+                </div>
+                <div class="col-12 transfer-btns">
+                    <a href="#" class="btn-purple">Try for free</a>
+                    <div class="transfer-btn">
+                        <a href="#" class="btn-dark-deezer">Transfer my music</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<div class="faq">
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-8">
+                    <h2 class="faq-headline">FAQ</h2>
+
+                    <details class="faq-item" open>
+                        <summary>What are the advantages of a Deezer Premium subscription?</summary>
+                        <p class="faq-answer">You can choose what you want to listen to at anytime, without ad interruptions, and skip as much as you want. You can also enjoy offline listening on the Deezer app.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>What does offline listening mean?</summary>
+                        <p class="faq-answer">Offline listening lets you download songs and playlists to your device so you can enjoy them without an internet connection.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>How many devices can be paired to one Deezer Premium account?</summary>
+                        <p class="faq-answer">You can stream on 1 device at a time with a Deezer Premium account. The Family plan allows up to 6 individual accounts.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>What is the difference between a Deezer Premium account and Deezer Family account?</summary>
+                        <p class="faq-answer">Deezer Premium is for one person, while the Family plan covers up to 6 individual accounts under one subscription at a reduced price per person.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>I've just upgraded to Deezer Premium, so why does my account still appear as Deezer Free?</summary>
+                        <p class="faq-answer">Please log out and log back in to refresh your account status. If the issue persists, contact Deezer support.</p>
+                    </details>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <div class="footer-logo mb-3">DEEZER</div>
+                    <div class="footer-links mb-3">
+                        <a href="#">Privacy</a>
+                        <a href="#">Terms</a>
+                        <a href="#">Cookies</a>
+                        <a href="#">Contact</a>
+                    </div>
+                    <p class="footer-copy">© 2026 Deezer SA. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+</body>
+</html>
